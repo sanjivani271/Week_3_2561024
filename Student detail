@@ -1,0 +1,85 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Student {
+    int rollno;
+    char name[50];
+    int marks[5];
+    int total;
+    float average;
+};
+
+void inputStudents(struct Student s[], int n) {
+    for (int i = 0; i < n; i++) {
+        printf("\nEnter details for Student %d:\n", i + 1);
+        printf("Roll No: ");
+        scanf("%d", &s[i].rollno);
+        printf("Name: ");
+        scanf("%s", s[i].name);
+        s[i].total = 0;
+        for (int j = 0; j < 5; j++) {
+            printf("Subject %d marks: ", j + 1);
+            scanf("%d", &s[i].marks[j]);
+            s[i].total += s[i].marks[j];
+        }
+        s[i].average = s[i].total / 5.0;
+    }
+}
+
+void displayResults(struct Student s[], int n) {
+    printf("\nResult System:\n");
+    printf("Roll No\tName\tSub1\tSub2\tSub3\tSub4\tSub5\tTotal\tAverage\n");
+    for (int i = 0; i < n; i++) {
+        printf("%d\t%s\t%d\t%d\t%d\t%d\t%d\t%d\t%.2f\n",
+               s[i].rollno, s[i].name,
+               s[i].marks[0], s[i].marks[1], s[i].marks[2], s[i].marks[3], s[i].marks[4],
+               s[i].total, s[i].average);
+    }
+}
+
+void sortByAverage(struct Student s[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = i + 1; j < n; j++) {
+            if (s[i].average < s[j].average) {
+                struct Student temp = s[i];
+                s[i] = s[j];
+                s[j] = temp;
+            }
+        }
+    }
+}
+
+void displayTop3(struct Student s[]) {
+    printf("\nTop 3 Students:\n");
+    printf("Rank\tRoll No\tName\tAverage\n");
+    for (int i = 0; i < 3; i++) {
+        printf("%d\t%d\t%s\t%.2f\n", i + 1, s[i].rollno, s[i].name, s[i].average);
+    }
+}
+
+void highestSubjectMarks(struct Student s[], int n) {
+    int max[5] = {0};
+    char *maxName[5];
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < 5; j++) {
+            if (s[i].marks[j] > max[j]) {
+                max[j] = s[i].marks[j];
+                maxName[j] = s[i].name;
+            }
+        }
+    }
+    printf("\nHighest marks in each subject:\n");
+    for (int i = 0; i < 5; i++) {
+        printf("Subject %d: %s with %d\n", i + 1, maxName[i], max[i]);
+    }
+}
+
+int main() {
+    struct Student students[10];
+    inputStudents(students, 10);
+    displayResults(students, 10);
+    sortByAverage(students, 10);
+    displayTop3(students);
+    highestSubjectMarks(students, 10);
+    return 0;
+}
